@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: calculator-backend
+    ports:
+      - "3800:3800"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: npm run dev
+
+  frontend:
+    build: ./frontend
+    container_name: calculator-frontend
+    ports:
+      - "4200:4200"  # Cambiado de 6000 a 4200 (puerto por defecto de Angular)
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - backend
+    command: npm start

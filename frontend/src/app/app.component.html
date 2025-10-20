@@ -1,0 +1,64 @@
+<div class="calculator-container">
+  <h1>{{ title }}</h1>
+  
+  <div class="calculator">
+    <div class="display">
+      <div class="input-group">
+        <label>Primer Número:</label>
+        <input type="number" [(ngModel)]="num1" placeholder="0">
+      </div>
+
+      <div class="input-group">
+        <label>Segundo Número:</label>
+        <input type="number" [(ngModel)]="num2" placeholder="0">
+      </div>
+    </div>
+
+    <div class="operations">
+      <button (click)="calculate('add')" [disabled]="loading" class="btn-operation">
+        <span class="op-symbol">+</span>
+        <span class="op-label">Sumar</span>
+      </button>
+      <button (click)="calculate('subtract')" [disabled]="loading" class="btn-operation">
+        <span class="op-symbol">−</span>
+        <span class="op-label">Restar</span>
+      </button>
+      <button (click)="calculate('multiply')" [disabled]="loading" class="btn-operation">
+        <span class="op-symbol">×</span>
+        <span class="op-label">Multiplicar</span>
+      </button>
+      <button (click)="calculate('divide')" [disabled]="loading" class="btn-operation">
+        <span class="op-symbol">÷</span>
+        <span class="op-label">Dividir</span>
+      </button>
+    </div>
+
+    <button (click)="clear()" class="btn-clear" [disabled]="loading">
+      Limpiar
+    </button>
+
+    <div class="result-section" *ngIf="result !== null && !loading && !error">
+      <div class="result-box">
+        <span class="result-label">Resultado:</span>
+        <span class="result-value">{{ result }}</span>
+      </div>
+    </div>
+
+    <div class="error-section" *ngIf="error">
+      <div class="error-box">
+        <span class="error-icon">⚠️</span>
+        <span class="error-text">{{ error }}</span>
+      </div>
+    </div>
+
+    <div class="loading-section" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Calculando...</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>🐳 Docker + Node.js 16 + Angular 16.2.10</p>
+    <p>Backend: Puerto 3800 | Frontend: Puerto 4200</p>
+  </div>
+</div>
