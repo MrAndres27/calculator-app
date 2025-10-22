@@ -1,81 +1,69 @@
 <div class="calculator-container">
   <h1>{{ title }}</h1>
-  
-  <div class="calculator">
-    <div class="display">
-      <div class="input-group">
-        <label>Primer Número:</label>
-        <input type="number" [(ngModel)]="num1" placeholder="0" (focus)="setActiveInput('num1')">
+
+  <div class="calculator-wrapper">
+    <div class="calculator">
+      <div class="display">
+        <input type="text" [(ngModel)]="displayValue" placeholder="0" readonly>
       </div>
 
-      <div class="input-group">
-        <label>Segundo Número:</label>
-        <input type="number" [(ngModel)]="num2" placeholder="0" (focus)="setActiveInput('num2')">
+      <div class="keyboard">
+        <div class="keyboard-row">
+          <button class="btn-key" (click)="press('7')">7</button>
+          <button class="btn-key" (click)="press('8')">8</button>
+          <button class="btn-key" (click)="press('9')">9</button>
+          <button class="btn-key" (click)="press('/')">÷</button>
+        </div>
+        <div class="keyboard-row">
+          <button class="btn-key" (click)="press('4')">4</button>
+          <button class="btn-key" (click)="press('5')">5</button>
+          <button class="btn-key" (click)="press('6')">6</button>
+          <button class="btn-key" (click)="press('*')">×</button>
+        </div>
+        <div class="keyboard-row">
+          <button class="btn-key" (click)="press('1')">1</button>
+          <button class="btn-key" (click)="press('2')">2</button>
+          <button class="btn-key" (click)="press('3')">3</button>
+          <button class="btn-key" (click)="press('-')">−</button>
+        </div>
+        <div class="keyboard-row">
+          <button class="btn-key" (click)="press('0')">0</button>
+          <button class="btn-key" (click)="press('.')">.</button>
+          <button class="btn-key" (click)="calculate()">=</button>
+          <button class="btn-key" (click)="press('+')">+</button>
+        </div>
+        <div class="keyboard-row">
+          <button class="btn-key btn-clear" (click)="clear()">C</button>
+          <button class="btn-key" (click)="backspace()">⌫</button>
+        </div>
+      </div>
+
+      <div class="result-section" *ngIf="result !== null && !error && !loading">
+        <div class="result-box">
+          <span class="result-label">Resultado:</span>
+          <span class="result-value">{{ result }}</span>
+        </div>
+      </div>
+
+      <div class="error-section" *ngIf="error">
+        <div class="error-box">
+          <span class="error-icon">⚠️</span>
+          <span class="error-text">{{ error }}</span>
+        </div>
+      </div>
+
+      <div class="loading-section" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Calculando...</p>
       </div>
     </div>
 
-    <div class="keyboard">
-      <div class="keyboard-row">
-        <button class="btn-key" (click)="addDigit('7')">7</button>
-        <button class="btn-key" (click)="addDigit('8')">8</button>
-        <button class="btn-key" (click)="addDigit('9')">9</button>
+    <div class="history">
+      <h3>Historial</h3>
+      <div *ngFor="let h of historyList" class="history-item">
+        <div class="history-expression">{{ h.expresion }}</div>
+        <div class="history-result">= {{ h.resultado }}</div>
       </div>
-      <div class="keyboard-row">
-        <button class="btn-key" (click)="addDigit('4')">4</button>
-        <button class="btn-key" (click)="addDigit('5')">5</button>
-        <button class="btn-key" (click)="addDigit('6')">6</button>
-      </div>
-      <div class="keyboard-row">
-        <button class="btn-key" (click)="addDigit('1')">1</button>
-        <button class="btn-key" (click)="addDigit('2')">2</button>
-        <button class="btn-key" (click)="addDigit('3')">3</button>
-      </div>
-      <div class="keyboard-row">
-        <button class="btn-key" (click)="addDigit('0')">0</button>
-        <button class="btn-key" (click)="removeLastDigit()">⌫</button>
-      </div>
-    </div>
-
-    <div class="operations">
-      <button (click)="calculate('add')" [disabled]="loading" class="btn-operation">
-        <span class="op-symbol">+</span>
-        <span class="op-label">Sumar</span>
-      </button>
-      <button (click)="calculate('subtract')" [disabled]="loading" class="btn-operation">
-        <span class="op-symbol">−</span>
-        <span class="op-label">Restar</span>
-      </button>
-      <button (click)="calculate('multiply')" [disabled]="loading" class="btn-operation">
-        <span class="op-symbol">×</span>
-        <span class="op-label">Multiplicar</span>
-      </button>
-      <button (click)="calculate('divide')" [disabled]="loading" class="btn-operation">
-        <span class="op-symbol">÷</span>
-        <span class="op-label">Dividir</span>
-      </button>
-    </div>
-
-    <button (click)="clear()" class="btn-clear" [disabled]="loading">
-      Limpiar
-    </button>
-
-    <div class="result-section" *ngIf="result !== null && !loading && !error">
-      <div class="result-box">
-        <span class="result-label">Resultado:</span>
-        <span class="result-value">{{ result }}</span>
-      </div>
-    </div>
-
-    <div class="error-section" *ngIf="error">
-      <div class="error-box">
-        <span class="error-icon">⚠️</span>
-        <span class="error-text">{{ error }}</span>
-      </div>
-    </div>
-
-    <div class="loading-section" *ngIf="loading">
-      <div class="spinner"></div>
-      <p>Calculando...</p>
     </div>
   </div>
 

@@ -45,3 +45,5 @@ temp/
 # OS files
 Thumbs.db
 .DS_Store
+
+__pycache__

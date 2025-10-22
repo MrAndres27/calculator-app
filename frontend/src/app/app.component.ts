@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -6,90 +6,86 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = '🧮 Calculadora Full Stack';
-  num1: number = 0;
-  num2: number = 0;
+  displayValue: string = '';
   result: number | null = null;
   error: string = '';
   loading: boolean = false;
 
+  historyList: { expresion: string, resultado: number }[] = [];
+
   private apiUrl = 'http://localhost:3800/calculate';
-  public lastOperation: string = ''; 
-  public activeInput: 'num1' | 'num2' = 'num1';
+  private historyUrl = 'http://localhost:3800/history';
 
   constructor(private http: HttpClient) {}
 
-  calculate(operation: string) {
-    this.lastOperation = operation;
+  ngOnInit() {
+    this.fetchHistory(); 
+  }
+
+  press(value: string) {
+    if (this.result !== null) {
+      this.displayValue = '';
+      this.result = null;
+    }
+    this.displayValue += value;
+  }
+
+  clear() {
+    this.displayValue = '';
+    this.result = null;
+    this.error = '';
+  }
+
+  backspace() {
+    this.displayValue = this.displayValue.slice(0, -1);
+  }
+
+  calculate() {
+    if (!this.displayValue) return;
+
     this.loading = true;
     this.error = '';
     this.result = null;
 
-    const payload = {
-      num1: this.num1,
-      num2: this.num2,
-      operation: operation
-    };
-
-    this.http.post<any>(this.apiUrl, payload).subscribe({
+    this.http.post<any>(this.apiUrl, { expression: this.displayValue }).subscribe({
       next: (response) => {
-        this.result = response.result;
+        this.result = response.result; 
         this.loading = false;
+        this.displayValue = '';
+        this.fetchHistory();
       },
       error: (err) => {
-        this.error = err.error?.error || 'Error al realizar la operación';
+        this.error = err.error?.detail || 'Error al calcular';
         this.loading = false;
       }
     });
   }
 
-  clear() {
-    this.num1 = 0;
-    this.num2 = 0;
-    this.result = null;
-    this.error = '';
-    this.activeInput = 'num1';
+  fetchHistory() {
+    this.http.get<any[]>(this.historyUrl).subscribe({
+      next: (res) => {
+        this.historyList = res.map(r => ({
+          expresion: r.expresion,
+          resultado: r.resultado
+        }));
+      },
+      error: (err) => {
+        console.error('Error al traer historial', err);
+      }
+    });
   }
 
   @HostListener('window:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     const key = event.key;
 
-    if (/^[0-9]$/.test(key)) {
-      this.addDigit(key);
-    }
-
-    if (key === '+') this.calculate('add');
-    if (key === '-') this.calculate('subtract');
-    if (key === '*') this.calculate('multiply');
-    if (key === '/') this.calculate('divide');
-
-    if (key === 'Enter' && this.lastOperation) {
-      this.calculate(this.lastOperation);
-    }
-
+    if (/^[0-9+\-*/.]$/.test(key)) this.press(key);
+    if (key === 'Enter') this.calculate();
+    if (key === 'Backspace') this.backspace();
     if (key === 'Escape') this.clear();
-    if (key === 'Backspace') this.removeLastDigit();
-  }
-
-  public addDigit(digit: string) {
-    if (this.activeInput === 'num1') {
-      this.num1 = Number(String(this.num1) + digit);
-    } else {
-      this.num2 = Number(String(this.num2) + digit);
-    }
-  }
-
-  public removeLastDigit() {
-    if (this.activeInput === 'num1') {
-      this.num1 = Math.floor(this.num1 / 10);
-    } else {
-      this.num2 = Math.floor(this.num2 / 10);
-    }
-  }
-
-  setActiveInput(input: 'num1' | 'num2') {
-    this.activeInput = input;
   }
 }
+
+
