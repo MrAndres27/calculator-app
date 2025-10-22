@@ -5,12 +5,34 @@
     <div class="display">
       <div class="input-group">
         <label>Primer Número:</label>
-        <input type="number" [(ngModel)]="num1" placeholder="0">
+        <input type="number" [(ngModel)]="num1" placeholder="0" (focus)="setActiveInput('num1')">
       </div>
 
       <div class="input-group">
         <label>Segundo Número:</label>
-        <input type="number" [(ngModel)]="num2" placeholder="0">
+        <input type="number" [(ngModel)]="num2" placeholder="0" (focus)="setActiveInput('num2')">
+      </div>
+    </div>
+
+    <div class="keyboard">
+      <div class="keyboard-row">
+        <button class="btn-key" (click)="addDigit('7')">7</button>
+        <button class="btn-key" (click)="addDigit('8')">8</button>
+        <button class="btn-key" (click)="addDigit('9')">9</button>
+      </div>
+      <div class="keyboard-row">
+        <button class="btn-key" (click)="addDigit('4')">4</button>
+        <button class="btn-key" (click)="addDigit('5')">5</button>
+        <button class="btn-key" (click)="addDigit('6')">6</button>
+      </div>
+      <div class="keyboard-row">
+        <button class="btn-key" (click)="addDigit('1')">1</button>
+        <button class="btn-key" (click)="addDigit('2')">2</button>
+        <button class="btn-key" (click)="addDigit('3')">3</button>
+      </div>
+      <div class="keyboard-row">
+        <button class="btn-key" (click)="addDigit('0')">0</button>
+        <button class="btn-key" (click)="removeLastDigit()">⌫</button>
       </div>
     </div>
 

@@ -62,8 +62,9 @@ h1 {
 .operations {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: 10px;          
+  margin-top: 20px;  
+  margin-bottom: 20px; 
 }
 
 .btn-operation {
@@ -259,3 +260,63 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.keyboard {
+  margin-top: 20px; 
+  display: flex;
+  flex-direction: column;
+  gap: 10px;      
+  background: none;    
+  padding: 0;             
+  border-radius: 0;       
+  box-shadow: none;       
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-key {
+  flex: 1;
+  padding: 18px;
+  font-size: 1.5em;
+  font-weight: bold;
+  border: 2px solid #ccc;     
+  border-radius: 12px;
+  cursor: pointer;
+  background: white;            
+  color: #333;                 
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+
+.btn-key:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+  border-color: #667eea;      
+}
+
+.btn-key:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-key:disabled {
+  background: #f5f5f5;
+  border-color: #ddd;
+  cursor: not-allowed;
+  color: #aaa;
+}
+
+.btn-key.btn-clear {
+  background: #ffeded;
+  color: #c0392b;
+  border-color: #e74c3c;
+}
+
+.btn-key.btn-clear:hover {
+  background: #ffcfcf;
+  border-color: #c0392b;
+}
+
